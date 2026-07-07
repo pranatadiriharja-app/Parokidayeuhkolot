@@ -250,7 +250,7 @@ function sanitizeArrayPaths(arr: any[]): any[] {
   return arr.map(sanitizeItemPaths);
 }
 
-// Intercept window.fetch
+// Intercept window.fetch safely
 export function setupMockFetch() {
   if (typeof window === "undefined") return;
 
@@ -258,7 +258,7 @@ export function setupMockFetch() {
 
   const originalFetch = window.fetch;
 
-  window.fetch = async function (input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+  const mockFetchHandler = async function (input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
     const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
     
     // Check if it's an API request
@@ -495,6 +495,34 @@ export function setupMockFetch() {
       });
     }
   };
+
+  // Expose on window so our apiFetch helper can call it directly
+  (window as any)._mockFetchHandler = mockFetchHandler;
+
+  // Attempt to intercept standard window.fetch
+  try {
+    Object.defineProperty(window, "fetch", {
+      value: mockFetchHandler,
+      writable: true,
+      configurable: true,
+      enumerable: true
+    });
+  } catch (err) {
+    console.warn("Could not define property 'fetch' on window:", err);
+    try {
+      (window as any).fetch = mockFetchHandler;
+    } catch (err2) {
+      console.error("Critical: Cannot override window.fetch directly:", err2);
+    }
+  }
+}
+
+// Resilient helper to execute mock API requests even if window.fetch cannot be globally overridden
+export async function apiFetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+  if (typeof window !== "undefined" && (window as any)._mockFetchHandler) {
+    return (window as any)._mockFetchHandler(input, init);
+  }
+  return fetch(input, init);
 }
 
 // Utility to wrap response mock

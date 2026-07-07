@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle, AlertCircle, Map, ExternalLink } from "lucide-react";
+import { apiFetch as fetch } from "../lib/mockFetch";
 
 export default function InformasiKontakComp() {
   const [formData, setFormData] = useState({

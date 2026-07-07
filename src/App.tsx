@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "motion/react";
 
 // Types
 import { AgendaParoki, DewanPastoral, Lingkungan, Announcement, Dokumentasi } from "./types";
+import { apiFetch } from "./lib/mockFetch";
 
 // Sub-components
 import Beranda from "./components/Beranda";
@@ -36,11 +37,11 @@ export default function App() {
   const fetchData = async () => {
     try {
       const [annRes, agRes, dppRes, lingRes, docRes] = await Promise.all([
-        fetch("/api/announcements"),
-        fetch("/api/agenda"),
-        fetch("/api/dpp"),
-        fetch("/api/lingkungan"),
-        fetch("/api/dokumentasi")
+        apiFetch("/api/announcements"),
+        apiFetch("/api/agenda"),
+        apiFetch("/api/dpp"),
+        apiFetch("/api/lingkungan"),
+        apiFetch("/api/dokumentasi")
       ]);
 
       const [annData, agData, dppData, lingData, docData] = await Promise.all([
@@ -72,7 +73,7 @@ export default function App() {
     { id: "lingkungan", label: "LINGKUNGAN", icon: Users },
     { id: "stasi", label: "STASI", icon: Church },
     { id: "dokumentasi", label: "DOKUMENTASI", icon: Image },
-    { id: "e-formulir", label: "FORMULIR", icon: FileText },
+    { id: "e-formulir", label: "E-FORMULIR", icon: FileText },
     { id: "informasi", label: "INFORMASI KONTAK", icon: Phone },
   ] as const;
 

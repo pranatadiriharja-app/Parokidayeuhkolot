@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Download, FileText, CheckCircle, AlertCircle, FileSpreadsheet, Send } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
+import { apiFetch as fetch } from "../lib/mockFetch";
 
 export default function EFormulirComp() {
   const [formData, setFormData] = useState({
