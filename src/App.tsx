@@ -72,7 +72,7 @@ export default function App() {
     { id: "lingkungan", label: "LINGKUNGAN", icon: Users },
     { id: "stasi", label: "STASI", icon: Church },
     { id: "dokumentasi", label: "DOKUMENTASI", icon: Image },
-    { id: "e-formulir", label: "E-FORMULIR", icon: FileText },
+    { id: "e-formulir", label: "FORMULIR", icon: FileText },
     { id: "informasi", label: "INFORMASI KONTAK", icon: Phone },
   ] as const;
 
